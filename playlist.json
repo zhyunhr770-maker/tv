@@ -1,6 +1,6 @@
 {
-  "version": 8,
+  "version": 9,
   "items": [
-    { "type": "video", "src": "clickers-evening-static.mp4", "label": "clickers-evening" }
+    { "type": "video", "src": "clickers-evening-fade.mp4", "label": "clickers-evening" }
   ]
 }
