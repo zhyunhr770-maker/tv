@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מסך בית חב״ד</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; }
+  #stage video, #stage img { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+  #empty { color: #555; font-family: sans-serif; font-size: 24px; display: none; text-align: center; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="empty">מסך בית חב״ד — ממתין לתוכן</div>
+<script>
+(function () {
+  var POLL_MS = 30 * 1000;          // playlist re-check
+  var RELOAD_MS = 60 * 60 * 1000;   // full page reload safety net
+  var stage = document.getElementById('stage');
+  var emptyEl = document.getElementById('empty');
+  var items = [];
+  var index = 0;
+  var timer = null;
+  var currentId = null;
+
+  function itemKey(it) { return (it.src || '') + '|' + (it.type || ''); }
+
+  function loadPlaylist() {
+    return fetch('playlist.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var next = (data && data.items) || [];
+        var changed = JSON.stringify(next.map(itemKey)) !== JSON.stringify(items.map(itemKey));
+        if (changed) {
+          var cur = items[index] ? itemKey(items[index]) : null;
+          items = next;
+          var keep = cur ? next.map(itemKey).indexOf(cur) : -1;
+          if (keep >= 0) {
+            index = keep; // continue current item, new order applies after it
+          } else {
+            play(0); // current item gone or first load: start now
+          }
+        }
+      })
+      .catch(function () { /* keep playing current list on network errors */ });
+  }
+
+  function showEmpty(show) { emptyEl.style.display = show ? 'block' : 'none'; }
+
+  function play(i) {
+    if (timer) { clearTimeout(timer); timer = null; }
+    stage.innerHTML = '';
+    if (!items.length) { showEmpty(true); currentId = null; return; }
+    showEmpty(false);
+    index = ((i % items.length) + items.length) % items.length;
+    var it = items[index];
+    currentId = itemKey(it) + '@' + index;
+
+    if ((it.type || 'image') === 'video') {
+      var v = document.createElement('video');
+      v.src = it.src;
+      v.muted = true;            // required for autoplay
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.autoplay = true;
+      if (it.fit) v.style.objectFit = it.fit;
+      v.addEventListener('ended', function () { play(index + 1); });
+      v.addEventListener('error', function () { play(index + 1); });
+      stage.appendChild(v);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* autoplay blocked: stay black, next reload retries */ });
+    } else {
+      var img = document.createElement('img');
+      img.src = it.src;
+      img.alt = it.label || '';
+      if (it.fit) img.style.objectFit = it.fit;
+      img.addEventListener('error', function () { play(index + 1); });
+      stage.appendChild(img);
+      var secs = (it.seconds && it.seconds > 0) ? it.seconds : 7;
+      timer = setTimeout(function () { play(index + 1); }, secs * 1000);
+    }
+
+    // Preload next video so transitions are clean.
+    var nxt = items[(index + 1) % items.length];
+    if (nxt && (nxt.type || 'image') === 'video') {
+      var pre = document.createElement('link');
+      pre.rel = 'preload'; pre.as = 'video'; pre.href = nxt.src;
+      document.head.appendChild(pre);
+    }
+  }
+
+  loadPlaylist().then(function () { if (!currentId) play(0); });
+  setInterval(loadPlaylist, POLL_MS);
+  setTimeout(function () { window.location.reload(); }, RELOAD_MS);
+})();
+</script>
+</body>
+</html>
