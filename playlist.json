@@ -1,6 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "items": [
-    { "type": "video", "src": "lego-loop.mp4", "label": "lego-evening" }
+    { "type": "video", "src": "lego-loop.mp4", "label": "lego-evening" },
+    { "type": "video", "src": "test-pattern.mp4", "label": "test-pattern" }
   ]
 }
