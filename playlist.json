@@ -1,26 +1,6 @@
 {
-  "version": 29,
+  "version": 30,
   "items": [
-    {
-      "type": "video",
-      "src": "muesli-before-clickers-v1.mp4",
-      "label": "muesli"
-    },
-    {
-      "type": "video",
-      "src": "clickers-evening-type11.mp4",
-      "label": "clickers-evening"
-    },
-    {
-      "type": "video",
-      "src": "muesli-before-challah-v1.mp4",
-      "label": "muesli"
-    },
-    {
-      "type": "video",
-      "src": "challah-evening-v5.mp4",
-      "label": "challah-evening"
-    },
     {
       "type": "video",
       "src": "muesli-before-shabbat-v1.mp4",
