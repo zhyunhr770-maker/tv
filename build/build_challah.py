@@ -117,6 +117,8 @@ strip2 = strip2.rotate(-3, resample=Image.BICUBIC, expand=True)
 sa2 = np.asarray(strip2).astype(np.float32)
 elems['special'] = (sa2[:,:,:3], sa2[:,:,3] / 255.0, (1420, 45), True)
 
+XSHIFT = -45  # v6: whole composition nudged left (~2.3%)
+
 # ---- preview sheet ----
 sheet = bg_full.copy()
 def paste(canvas_img, rgb, alpha, x0, y0, dy=0, angle=0):
@@ -124,6 +126,7 @@ def paste(canvas_img, rgb, alpha, x0, y0, dy=0, angle=0):
         rgba = np.dstack([rgb, alpha * 255]).astype(np.uint8)
         im = np.asarray(Image.fromarray(rgba).rotate(angle, resample=Image.BICUBIC, center=(rgb.shape[1] / 2, rgb.shape[0] / 2)))
         rgb = im[:, :, :3].astype(np.float32); alpha = im[:, :, 3].astype(np.float32) / 255.0
+    x0 = x0 + XSHIFT
     y0 = int(round(y0 + dy))
     h0, w0 = alpha.shape
     sx0, sy0 = max(0, -x0), max(0, -y0)
@@ -194,7 +197,7 @@ fps = 24
 nfr = int(round(fps * dur_total))
 cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x{CH}', '-r', str(fps),
        '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-y',
-       '/home/sandbox/tv/challah-evening-v5.mp4']
+       '/home/sandbox/tv/challah-evening-v6.mp4']
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for fi in range(nfr):
     t = fi / fps

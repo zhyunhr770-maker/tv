@@ -7,8 +7,13 @@
 <title>מסך בית חב״ד</title>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
-  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; }
-  #stage video, #stage img { width: 100vw; height: 100vh; object-fit: contain; display: block; }
+  #stage { position: fixed; inset: 0; background: #000; }
+  #stage video, #stage img {
+    position: absolute; inset: 0;
+    width: 100vw; height: 100vh;
+    object-fit: contain; display: block;
+    opacity: 0; transition: opacity 0.8s linear;
+  }
   #empty { color: #555; font-family: sans-serif; font-size: 24px; display: none; text-align: center; }
 </style>
 </head>
@@ -19,6 +24,7 @@
 (function () {
   var POLL_MS = 30 * 1000;          // playlist re-check
   var RELOAD_MS = 60 * 60 * 1000;   // full page reload safety net
+  var FADE_S = 0.8;                 // crossfade duration (seconds)
   var stage = document.getElementById('stage');
   var emptyEl = document.getElementById('empty');
   var items = [];
@@ -50,10 +56,21 @@
 
   function showEmpty(show) { emptyEl.style.display = show ? 'block' : 'none'; }
 
+  // Stack the new element on top and fade it in over the old one, then drop the old.
+  function fadeIn(el) {
+    stage.appendChild(el);
+    void el.offsetWidth;           // commit opacity:0 before transitioning
+    el.style.opacity = '1';
+    setTimeout(function () {
+      while (stage.children.length > 1 && stage.firstChild !== el) {
+        stage.removeChild(stage.firstChild);
+      }
+    }, FADE_S * 1000 + 250);
+  }
+
   function play(i) {
     if (timer) { clearTimeout(timer); timer = null; }
-    stage.innerHTML = '';
-    if (!items.length) { showEmpty(true); currentId = null; return; }
+    if (!items.length) { stage.innerHTML = ''; showEmpty(true); currentId = null; return; }
     showEmpty(false);
     index = ((i % items.length) + items.length) % items.length;
     var it = items[index];
@@ -67,18 +84,29 @@
       v.playsInline = true;
       v.autoplay = true;
       if (it.fit) v.style.objectFit = it.fit;
-      v.addEventListener('ended', function () { play(index + 1); });
-      v.addEventListener('error', function () { play(index + 1); });
-      stage.appendChild(v);
+      var advanced = false;
+      var advance = function () {
+        if (advanced) return;
+        advanced = true;
+        play(index + 1);
+      };
+      // Start the next video FADE_S before this one ends so they overlap (no black gap).
+      v.addEventListener('timeupdate', function () {
+        if (!isFinite(v.duration) || v.duration <= 0) return;
+        if (v.currentTime >= v.duration - FADE_S) advance();
+      });
+      v.addEventListener('ended', advance);
+      v.addEventListener('error', advance);
+      fadeIn(v);
       var p = v.play();
-      if (p && p.catch) p.catch(function () { /* autoplay blocked: stay black, next reload retries */ });
+      if (p && p.catch) p.catch(function () { /* autoplay blocked: stay on current frame, next reload retries */ });
     } else {
       var img = document.createElement('img');
       img.src = it.src;
       img.alt = it.label || '';
       if (it.fit) img.style.objectFit = it.fit;
       img.addEventListener('error', function () { play(index + 1); });
-      stage.appendChild(img);
+      fadeIn(img);
       var secs = (it.seconds && it.seconds > 0) ? it.seconds : 7;
       timer = setTimeout(function () { play(index + 1); }, secs * 1000);
     }
