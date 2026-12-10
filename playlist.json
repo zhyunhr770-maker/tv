@@ -1,5 +1,5 @@
 {
-  "version": 27,
+  "version": 28,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,11 @@
       "type": "video",
       "src": "challah-evening-v5.mp4",
       "label": "challah-evening"
+    },
+    {
+      "type": "video",
+      "src": "shabbat-times-v7.mp4",
+      "label": "shabbat-times"
     }
   ]
 }
