@@ -97,7 +97,7 @@ ds.rounded_rectangle([4, 4, pw - 4, ph - 4], radius=22, fill=tuple(int(v) for v 
 ds.text((pw / 2, ph / 2), txt, font=f, fill=(255, 255, 255, 255), anchor='mm', direction='rtl')
 strip_img = strip_img.rotate(3, resample=Image.BICUBIC, expand=True)
 sa = np.asarray(strip_img).astype(np.float32)
-elems['hanukkah'] = (sa[:,:,:3], sa[:,:,3] / 255.0, (70, 962), True)
+elems['hanukkah'] = (sa[:,:,:3], sa[:,:,3] / 255.0, (1470, 175), True)
 
 txt2 = 'ספיישל חנוכה'
 tw2 = d.textlength(txt2, font=f, direction='rtl')
@@ -108,7 +108,7 @@ d2.rounded_rectangle([4, 4, pw2 - 4, ph - 4], radius=22, fill=tuple(int(v) for v
 d2.text((pw2 / 2, ph / 2), txt2, font=f, fill=(255, 255, 255, 255), anchor='mm', direction='rtl')
 strip2 = strip2.rotate(-3, resample=Image.BICUBIC, expand=True)
 sa2 = np.asarray(strip2).astype(np.float32)
-elems['special'] = (sa2[:,:,:3], sa2[:,:,3] / 255.0, (70, 850), True)
+elems['special'] = (sa2[:,:,:3], sa2[:,:,3] / 255.0, (1420, 45), True)
 
 # ---- preview sheet ----
 sheet = bg_full.copy()
@@ -187,7 +187,7 @@ fps = 24
 nfr = int(round(fps * dur_total))
 cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x{CH}', '-r', str(fps),
        '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-y',
-       '/home/sandbox/tv/challah-evening-v3.mp4']
+       '/home/sandbox/tv/challah-evening-v4.mp4']
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for fi in range(nfr):
     t = fi / fps
