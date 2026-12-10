@@ -32,6 +32,11 @@ def feather_rect(h, w, f):
 # ---- element cuts (1:1 from source) ----
 elems = {}
 
+# heart watermark: below the title, tucked at the photo's top-left (pasted first)
+c = SRC[25:340, 120:470].copy()
+a = dist_alpha(c, flour, lo=8, hi=35, gain=0.75)
+elems['heart'] = (c, a, (570, 400), False)
+
 from scipy import ndimage
 R0, G0, B0 = SRC[:,:,0], SRC[:,:,1], SRC[:,:,2]
 teal_g = ((B0>150) & (G0>130) & (R0<100)).astype(np.uint8)
@@ -74,11 +79,6 @@ elems['marker'] = (c, a, (850, 860), True)
 c = SRC[1448:1600, 935:1213].copy()
 elems['logo'] = (c, feather_rect(c.shape[0], c.shape[1], 15), (1620, 880), False)
 
-# heart watermark
-c = SRC[25:340, 120:470].copy()
-a = dist_alpha(c, flour, lo=8, hi=35, gain=0.75)
-elems['heart'] = (c, a, (30, 20), False)
-
 # ---- Hanukkah strip (new, in the flyer's own language: teal strip, white text) ----
 banner_crop = elems['banner'][0]
 teal_mask = (banner_crop[:,:,2] > 140) & (banner_crop[:,:,1] > 120) & (banner_crop[:,:,0] < 90)
@@ -97,7 +97,18 @@ ds.rounded_rectangle([4, 4, pw - 4, ph - 4], radius=22, fill=tuple(int(v) for v 
 ds.text((pw / 2, ph / 2), txt, font=f, fill=(255, 255, 255, 255), anchor='mm', direction='rtl')
 strip_img = strip_img.rotate(3, resample=Image.BICUBIC, expand=True)
 sa = np.asarray(strip_img).astype(np.float32)
-elems['hanukkah'] = (sa[:,:,:3], sa[:,:,3] / 255.0, (70, 880), True)
+elems['hanukkah'] = (sa[:,:,:3], sa[:,:,3] / 255.0, (70, 962), True)
+
+txt2 = 'ספיישל חנוכה'
+tw2 = d.textlength(txt2, font=f, direction='rtl')
+pw2 = int(tw2 + 90)
+strip2 = Image.new('RGBA', (pw2, ph), (0, 0, 0, 0))
+d2 = ImageDraw.Draw(strip2)
+d2.rounded_rectangle([4, 4, pw2 - 4, ph - 4], radius=22, fill=tuple(int(v) for v in teal) + (255,))
+d2.text((pw2 / 2, ph / 2), txt2, font=f, fill=(255, 255, 255, 255), anchor='mm', direction='rtl')
+strip2 = strip2.rotate(-3, resample=Image.BICUBIC, expand=True)
+sa2 = np.asarray(strip2).astype(np.float32)
+elems['special'] = (sa2[:,:,:3], sa2[:,:,3] / 255.0, (70, 850), True)
 
 # ---- preview sheet ----
 sheet = bg_full.copy()
@@ -125,7 +136,7 @@ fps, dur = 24, 10.0
 nfr = int(round(fps * dur))
 cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x{CH}', '-r', str(fps),
        '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-y',
-       '/home/sandbox/tv/challah-evening-v1.mp4']
+       '/home/sandbox/tv/challah-evening-v2.mp4']
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for fi in range(nfr):
     t = fi / fps

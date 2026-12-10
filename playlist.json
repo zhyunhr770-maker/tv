@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "items": [
     {
       "type": "video",
@@ -8,7 +8,7 @@
     },
     {
       "type": "video",
-      "src": "challah-evening-v1.mp4",
+      "src": "challah-evening-v2.mp4",
       "label": "challah-evening"
     }
   ]
