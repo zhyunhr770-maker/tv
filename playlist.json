@@ -1,10 +1,15 @@
 {
-  "version": 18,
+  "version": 19,
   "items": [
     {
       "type": "video",
       "src": "clickers-evening-type9.mp4",
       "label": "clickers-evening"
+    },
+    {
+      "type": "video",
+      "src": "challah-evening-v1.mp4",
+      "label": "challah-evening"
     }
   ]
 }
