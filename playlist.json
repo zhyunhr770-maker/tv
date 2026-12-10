@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 26,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,12 @@
       "type": "video",
       "src": "challah-evening-v5.mp4",
       "label": "challah-evening"
+    },
+    {
+      "type": "image",
+      "src": "sanosif-photo.png",
+      "label": "sanosif-photo",
+      "seconds": 9
     }
   ]
 }
