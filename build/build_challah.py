@@ -131,25 +131,81 @@ for name, (rgb, al, (x, y), fl) in elems.items():
 Image.fromarray(np.clip(sheet, 0, 255).astype(np.uint8)).save('/tmp/challah_layout.png')
 print('layout saved')
 
-# ---- video: gentle float on the text group ----
-fps, dur = 24, 10.0
-nfr = int(round(fps * dur))
+# ---- video: typewriter RTL reveal (same column method as type9), then hold ----
+DT = 0.075
+LINE_GAP = 0.25
+text_order = ['title', 'banner', 'purple', 'marker', 'special', 'hanukkah']
+cells = {'title': 9, 'banner': 14, 'purple': 18, 'marker': 20, 'special': 12, 'hanukkah': 9}
+
+def column_reveal(al, k, t0):
+    h0, w0 = al.shape
+    binary = (al > 0.5)
+    colsum = binary.sum(axis=0).astype(np.float32)
+    content = np.where(colsum > 0)[0]
+    rev_col = np.full(w0, np.inf, dtype=np.float32)
+    if len(content) == 0:
+        return rev_col, 0, t0, t0
+    c0, c1 = content.min(), content.max() + 1
+    blk = colsum[c0:c1]
+    s = np.convolve(blk, np.ones(3) / 3, mode='same')
+    cand = []
+    for i in range(2, len(s) - 2):
+        if s[i] <= s[i-1] and s[i] < s[i+1] and s[i] < s.max() * 0.65:
+            cand.append((s[i], i))
+    cand.sort()
+    min_dist = max(6, len(s) / (k * 2.2))
+    chosen = []
+    for v, i in cand:
+        if all(abs(i - j) > min_dist for j in chosen):
+            chosen.append(i)
+        if len(chosen) == k - 1: break
+    bounds = sorted(chosen)
+    if len(bounds) < k - 1:
+        bounds = [int(round(v)) for v in np.linspace(0, c1 - c0, k + 1)[1:-1]]
+    edges = [0] + [c0 + b for b in bounds] + [w0]
+    segs = [(edges[i], edges[i+1]) for i in range(len(edges) - 1)]
+    segs.sort(key=lambda sg: -sg[1])
+    for i, (a0, a1) in enumerate(segs):
+        rev_col[a0:a1] = t0 + i * DT
+    dur = len(segs) * DT
+    return rev_col, len(segs), t0, t0 + dur
+
+reveal = {}
+t_cursor = 0.2
+for name in text_order:
+    rgb, al, (x, y), fl = elems[name]
+    rev_col, n, ts, te = column_reveal(al, cells[name], t_cursor)
+    reveal[name] = (rev_col, ts, te)
+    print(f'{name}: {n} cells, {ts:.2f}s - {te:.2f}s')
+    t_cursor = te + LINE_GAP
+last_reveal = max(reveal[n][2] for n in text_order)
+HOLD = 5.0
+dur_total = last_reveal + HOLD
+print(f'total {dur_total:.2f}s')
+
+fps = 24
+nfr = int(round(fps * dur_total))
 cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x{CH}', '-r', str(fps),
        '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-y',
-       '/home/sandbox/tv/challah-evening-v2.mp4']
+       '/home/sandbox/tv/challah-evening-v3.mp4']
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for fi in range(nfr):
     t = fi / fps
     frame = bg_full.copy()
-    dy = 7 * np.sin(2 * np.pi * t / 4.5)
-    ang = 0.5 * np.sin(2 * np.pi * t / 4.5 + 1.0)
-    fade = min(1.0, t / 0.4)
-    for name, (rgb, al, (x, y), fl) in elems.items():
-        a = al * fade
-        if fl:
-            paste(frame, rgb, a, x, y, dy=dy, angle=ang)
-        else:
-            paste(frame, rgb, a, x, y)
+    fade = min(1.0, t / 0.5)
+    for name in ['heart', 'photo', 'badge', 'logo']:
+        rgb, al, (x, y), fl = elems[name]
+        paste(frame, rgb, al * fade, x, y)
+    floating = t >= last_reveal
+    dy = 7 * np.sin(2 * np.pi * (t - last_reveal) / 4.5) if floating else 0
+    ang = 0.5 * np.sin(2 * np.pi * (t - last_reveal) / 4.5 + 1.0) if floating else 0
+    for name in text_order:
+        rgb, al, (x, y), fl = elems[name]
+        rev_col, ts, te = reveal[name]
+        if t < ts: continue
+        al_t = al * (rev_col[None, :] <= t)
+        if al_t.max() <= 0: continue
+        paste(frame, rgb, al_t, x, y, dy=dy, angle=ang)
     proc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
 proc.stdin.close(); proc.wait()
 print('done rc=', proc.returncode)
