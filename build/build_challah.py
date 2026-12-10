@@ -45,12 +45,19 @@ teal_g = ((B0>150) & (G0>130) & (R0<100)).astype(np.uint8)
 c = SRC[145:533, 505:940].copy()
 a = dist_alpha(c, flour)
 a[ndimage.binary_dilation(teal_g[145:533, 505:940], iterations=6) > 0] = 0
+a[:, 424:] = 0  # wall-lamp sliver at the crop's right edge
 elems['title'] = (c, a, (70, 70), True)
 
 # teal banner ופיעוקים מתוקים (already rotated in source)
 c = SRC[505:665, 450:975].copy()
-a = ndimage.binary_dilation(teal_g[505:665, 450:975], iterations=40).astype(np.float32)
-a = ndimage.gaussian_filter(a, 1.2)
+m = teal_g[505:665, 450:975]
+m = ndimage.binary_closing(m, iterations=3)
+lab, n = ndimage.label(m, structure=np.ones((3, 3), np.uint8))
+sizes = ndimage.sum(m, lab, range(1, n + 1))
+m = (lab == (1 + int(np.argmax(sizes))))
+a = ndimage.binary_fill_holes(m).astype(np.float32)
+a = ndimage.binary_dilation(a, iterations=2).astype(np.float32)
+a = ndimage.gaussian_filter(a, 1.0)
 elems['banner'] = (c, a, (55, 470), True)
 
 # women's photo (opaque rectangle)
@@ -187,7 +194,7 @@ fps = 24
 nfr = int(round(fps * dur_total))
 cmd = ['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{CW}x{CH}', '-r', str(fps),
        '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-y',
-       '/home/sandbox/tv/challah-evening-v4.mp4']
+       '/home/sandbox/tv/challah-evening-v5.mp4']
 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for fi in range(nfr):
     t = fi / fps
