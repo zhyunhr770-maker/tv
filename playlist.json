@@ -1,16 +1,6 @@
 {
-  "version": 31,
+  "version": 32,
   "items": [
-    {
-      "type": "video",
-      "src": "muesli-before-shabbat-v1.mp4",
-      "label": "muesli"
-    },
-    {
-      "type": "video",
-      "src": "shabbat-times-v7.mp4",
-      "label": "shabbat-times"
-    },
     {
       "type": "video",
       "src": "muesli-before-restaurant-v1.mp4",
