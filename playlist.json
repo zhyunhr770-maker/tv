@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 33,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,16 @@
       "type": "video",
       "src": "restaurant-hours-v1.mp4",
       "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "muesli-before-prayers-v1.mp4",
+      "label": "muesli"
+    },
+    {
+      "type": "video",
+      "src": "weekday-prayer-times-v1.mp4",
+      "label": "weekday-prayer-times"
     }
   ]
 }
