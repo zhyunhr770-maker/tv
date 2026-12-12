@@ -1,5 +1,5 @@
 {
-  "version": 30,
+  "version": 31,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,16 @@
       "type": "video",
       "src": "shabbat-times-v7.mp4",
       "label": "shabbat-times"
+    },
+    {
+      "type": "video",
+      "src": "muesli-before-restaurant-v1.mp4",
+      "label": "muesli"
+    },
+    {
+      "type": "video",
+      "src": "restaurant-hours-v1.mp4",
+      "label": "restaurant-hours"
     }
   ]
 }
