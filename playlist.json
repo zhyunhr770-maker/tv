@@ -1,5 +1,5 @@
 {
-  "version": 34,
+  "version": 35,
   "items": [
     {
       "type": "video",
@@ -13,11 +13,6 @@
     },
     {
       "type": "video",
-      "src": "muesli-before-prayers-v1.mp4",
-      "label": "muesli"
-    },
-    {
-      "type": "video",
       "src": "weekday-prayer-times-v1.mp4",
       "label": "weekday-prayer-times"
     },
@@ -25,6 +20,11 @@
       "type": "video",
       "src": "wa-invite-card-v1.mp4",
       "label": "whatsapp-group-invite"
+    },
+    {
+      "type": "video",
+      "src": "cafe-laneshama-v1.mp4",
+      "label": "cafe-laneshama"
     }
   ]
 }
