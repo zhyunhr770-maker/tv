@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "items": [
     {
       "type": "video",
@@ -23,7 +23,7 @@
     },
     {
       "type": "video",
-      "src": "cafe-laneshama-v1.mp4",
+      "src": "cafe-laneshama-v2.mp4",
       "label": "cafe-laneshama"
     }
   ]
