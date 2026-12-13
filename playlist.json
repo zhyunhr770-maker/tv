@@ -1,6 +1,36 @@
 {
-  "version": 37,
+  "version": 38,
   "items": [
+    {
+      "type": "video",
+      "src": "weekday-prayer-times-6s-v2.mp4",
+      "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "cafe-laneshama-6s-v6.mp4",
+      "label": "cafe-laneshama"
+    },
+    {
+      "type": "video",
+      "src": "restaurant-hours-6s-v2.mp4",
+      "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "weekday-prayer-times-6s-v2.mp4",
+      "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "cafe-laneshama-6s-v6.mp4",
+      "label": "cafe-laneshama"
+    },
+    {
+      "type": "video",
+      "src": "restaurant-hours-6s-v2.mp4",
+      "label": "restaurant-hours"
+    },
     {
       "type": "video",
       "src": "muesli-before-restaurant-v1.mp4",
@@ -8,23 +38,8 @@
     },
     {
       "type": "video",
-      "src": "restaurant-hours-v1.mp4",
-      "label": "restaurant-hours"
-    },
-    {
-      "type": "video",
-      "src": "weekday-prayer-times-v1.mp4",
-      "label": "weekday-prayer-times"
-    },
-    {
-      "type": "video",
-      "src": "wa-invite-card-v1.mp4",
+      "src": "wa-scroll-wide-v4.mp4",
       "label": "whatsapp-group-invite"
-    },
-    {
-      "type": "video",
-      "src": "cafe-laneshama-v3.mp4",
-      "label": "cafe-laneshama"
     }
   ]
 }
