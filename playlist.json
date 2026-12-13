@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "items": [
     {
       "type": "video",
@@ -20,6 +20,11 @@
       "type": "video",
       "src": "weekday-prayer-times-v1.mp4",
       "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "wa-invite-card-v1.mp4",
+      "label": "whatsapp-group-invite"
     }
   ]
 }
