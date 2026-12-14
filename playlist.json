@@ -1,10 +1,45 @@
 {
-  "version": 43,
+  "version": 44,
   "items": [
     {
       "type": "video",
-      "src": "hitvaadut-event-v2.mp4",
-      "label": "hitvaadut-event"
+      "src": "weekday-prayer-times-6s-v2.mp4",
+      "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "restaurant-hours-6s-v2.mp4",
+      "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "tuesday-women-v2.mp4",
+      "label": "tuesday-women"
+    },
+    {
+      "type": "video",
+      "src": "weekday-prayer-times-6s-v2.mp4",
+      "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "restaurant-hours-6s-v2.mp4",
+      "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "muesli-before-restaurant-v1.mp4",
+      "label": "muesli"
+    },
+    {
+      "type": "video",
+      "src": "tuesday-women-v2.mp4",
+      "label": "tuesday-women"
+    },
+    {
+      "type": "video",
+      "src": "wa-scroll-wide-v4.mp4",
+      "label": "whatsapp-group-invite"
     }
   ]
 }
