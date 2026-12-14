@@ -1,5 +1,5 @@
 {
-  "version": 40,
+  "version": 41,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,11 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "tuesday-women-v2.mp4",
+      "label": "tuesday-women"
     },
     {
       "type": "video",
