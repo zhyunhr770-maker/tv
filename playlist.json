@@ -1,9 +1,9 @@
 {
-  "version": 42,
+  "version": 43,
   "items": [
     {
       "type": "video",
-      "src": "hitvaadut-event-v1.mp4",
+      "src": "hitvaadut-event-v2.mp4",
       "label": "hitvaadut-event"
     }
   ]
