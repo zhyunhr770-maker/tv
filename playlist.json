@@ -1,5 +1,5 @@
 {
-  "version": 45,
+  "version": 46,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,11 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "wed-story-v1.mp4",
+      "label": "wed-story"
     },
     {
       "type": "video",
@@ -25,6 +30,11 @@
       "type": "video",
       "src": "muesli-before-restaurant-v1.mp4",
       "label": "muesli"
+    },
+    {
+      "type": "video",
+      "src": "wed-story-v1.mp4",
+      "label": "wed-story"
     },
     {
       "type": "video",
