@@ -1,5 +1,5 @@
 {
-  "version": 46,
+  "version": 47,
   "items": [
     {
       "type": "video",
@@ -28,7 +28,7 @@
     },
     {
       "type": "video",
-      "src": "muesli-before-restaurant-v1.mp4",
+      "src": "muesli-before-restaurant-v2.mp4",
       "label": "muesli"
     },
     {
