@@ -1,5 +1,5 @@
 {
-  "version": 51,
+  "version": 52,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,11 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "challah-thursday-ori-v1.mp4",
+      "label": "challah-evening"
     },
     {
       "type": "video",
