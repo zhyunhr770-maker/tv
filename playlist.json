@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 49,
   "items": [
     {
       "type": "video",
@@ -15,11 +15,6 @@
       "type": "video",
       "src": "israel-is-wide-v1.mp4",
       "label": "israel-is"
-    },
-    {
-      "type": "video",
-      "src": "wed-story-v1.mp4",
-      "label": "wed-story"
     },
     {
       "type": "video",
@@ -40,11 +35,6 @@
       "type": "video",
       "src": "israel-is-wide-v1.mp4",
       "label": "israel-is"
-    },
-    {
-      "type": "video",
-      "src": "wed-story-v1.mp4",
-      "label": "wed-story"
     },
     {
       "type": "video",
