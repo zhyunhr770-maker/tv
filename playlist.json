@@ -1,5 +1,5 @@
 {
-  "version": 52,
+  "version": 53,
   "items": [
     {
       "type": "video",
@@ -10,16 +10,6 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
-    },
-    {
-      "type": "video",
-      "src": "challah-thursday-ori-v1.mp4",
-      "label": "challah-evening"
-    },
-    {
-      "type": "video",
-      "src": "israel-is-wide-v2.mp4",
-      "label": "israel-is"
     },
     {
       "type": "video",
@@ -38,13 +28,8 @@
     },
     {
       "type": "video",
-      "src": "challah-thursday-ori-v1.mp4",
-      "label": "challah-evening"
-    },
-    {
-      "type": "video",
-      "src": "israel-is-wide-v2.mp4",
-      "label": "israel-is"
+      "src": "shabbat-vayigash-2026-12-18-v1.mp4",
+      "label": "shabbat-vayigash"
     },
     {
       "type": "video",
