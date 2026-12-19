@@ -1,10 +1,15 @@
 {
-  "version": 56,
+  "version": 57,
   "items": [
     {
       "type": "video",
       "src": "weekday-prayer-times-6s-v2.mp4",
       "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "asarah-btevet-2026-12-20-v1.mp4",
+      "label": "asarah-btevet-fast"
     },
     {
       "type": "video",
