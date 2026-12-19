@@ -1,5 +1,5 @@
 {
-  "version": 55,
+  "version": 56,
   "items": [
     {
       "type": "video",
@@ -10,11 +10,6 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
-    },
-    {
-      "type": "video",
-      "src": "shabbat-vayigash-2026-12-18-v2.mp4",
-      "label": "shabbat-vayigash"
     },
     {
       "type": "video",
@@ -30,11 +25,6 @@
       "type": "video",
       "src": "muesli-before-restaurant-v2.mp4",
       "label": "muesli"
-    },
-    {
-      "type": "video",
-      "src": "shabbat-vayigash-2026-12-18-v2.mp4",
-      "label": "shabbat-vayigash"
     },
     {
       "type": "video",
