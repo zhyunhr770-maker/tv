@@ -1,10 +1,15 @@
 {
-  "version": 58,
+  "version": 59,
   "items": [
     {
       "type": "video",
       "src": "weekday-prayer-times-6s-v2.mp4",
       "label": "weekday-prayer-times"
+    },
+    {
+      "type": "video",
+      "src": "cafe-laneshama-6s-v6.mp4",
+      "label": "cafe-laneshama"
     },
     {
       "type": "video",
