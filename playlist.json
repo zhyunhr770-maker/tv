@@ -1,5 +1,5 @@
 {
-  "version": 62,
+  "version": 63,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,11 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
+    },
+    {
+      "type": "video",
+      "src": "gag-patuach-2026-12-24-v1.mp4",
+      "label": "gag-patuach"
     },
     {
       "type": "video",
