@@ -1,5 +1,5 @@
 {
-  "version": 63,
+  "version": 64,
   "items": [
     {
       "type": "video",
@@ -13,7 +13,7 @@
     },
     {
       "type": "video",
-      "src": "gag-patuach-2026-12-24-v1.mp4",
+      "src": "gag-patuach-2026-12-24-v2.mp4",
       "label": "gag-patuach"
     },
     {
