@@ -1,5 +1,5 @@
 {
-  "version": 67,
+  "version": 68,
   "items": [
     {
       "type": "video",
@@ -17,9 +17,11 @@
       "label": "challah-evening"
     },
     {
-      "type": "video",
-      "src": "gag-patuach-2026-12-24-v3.mp4",
-      "label": "gag-patuach"
+      "type": "image",
+      "src": "gag-patuach-2026-12-24-v4.png",
+      "label": "gag-patuach",
+      "seconds": 6,
+      "fit": "contain"
     },
     {
       "type": "video",
@@ -42,9 +44,11 @@
       "label": "challah-evening"
     },
     {
-      "type": "video",
-      "src": "gag-patuach-2026-12-24-v3.mp4",
-      "label": "gag-patuach"
+      "type": "image",
+      "src": "gag-patuach-2026-12-24-v4.png",
+      "label": "gag-patuach",
+      "seconds": 6,
+      "fit": "contain"
     },
     {
       "type": "video",
