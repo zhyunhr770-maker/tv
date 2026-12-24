@@ -1,45 +1,12 @@
 {
-  "version": 71,
+  "version": 72,
   "items": [
     {
-      "type": "video",
-      "src": "weekday-prayer-times-6s-v2.mp4",
-      "label": "weekday-prayer-times"
-    },
-    {
-      "type": "video",
-      "src": "restaurant-hours-6s-v2.mp4",
-      "label": "restaurant-hours"
-    },
-    {
-      "type": "video",
-      "src": "challah-thursday-ori-v1.mp4",
-      "label": "challah-evening"
-    },
-    {
-      "type": "video",
-      "src": "weekday-prayer-times-6s-v2.mp4",
-      "label": "weekday-prayer-times"
-    },
-    {
-      "type": "video",
-      "src": "restaurant-hours-6s-v2.mp4",
-      "label": "restaurant-hours"
-    },
-    {
-      "type": "video",
-      "src": "muesli-before-restaurant-v2.mp4",
-      "label": "muesli"
-    },
-    {
-      "type": "video",
-      "src": "challah-thursday-ori-v1.mp4",
-      "label": "challah-evening"
-    },
-    {
-      "type": "video",
-      "src": "wa-scroll-wide-v4.mp4",
-      "label": "whatsapp-group-invite"
+      "type": "image",
+      "src": "gag-patuach-2026-12-24-v4.png",
+      "label": "gag-patuach",
+      "seconds": 86400,
+      "fit": "contain"
     }
   ]
 }
