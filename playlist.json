@@ -1,5 +1,5 @@
 {
-  "version": 75,
+  "version": 76,
   "items": [
     {
       "type": "video",
@@ -10,13 +10,6 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
-    },
-    {
-      "type": "image",
-      "src": "shabbat-vayechi-2026-12-25-v1.png",
-      "label": "shabbat-vayechi",
-      "seconds": 12,
-      "fit": "contain"
     },
     {
       "type": "video",
@@ -32,13 +25,6 @@
       "type": "video",
       "src": "muesli-before-restaurant-v2.mp4",
       "label": "muesli"
-    },
-    {
-      "type": "image",
-      "src": "shabbat-vayechi-2026-12-25-v1.png",
-      "label": "shabbat-vayechi",
-      "seconds": 12,
-      "fit": "contain"
     },
     {
       "type": "video",
