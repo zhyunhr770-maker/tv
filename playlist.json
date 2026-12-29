@@ -1,5 +1,5 @@
 {
-  "version": 80,
+  "version": 81,
   "items": [
     {
       "type": "video",
@@ -10,6 +10,13 @@
       "type": "video",
       "src": "restaurant-hours-6s-v2.mp4",
       "label": "restaurant-hours"
+    },
+    {
+      "type": "image",
+      "src": "mah-hasipur-shelcha-2026-12-30-v1.jpg",
+      "label": "mah-hasipur-shelcha",
+      "seconds": 12,
+      "fit": "contain"
     },
     {
       "type": "video",
@@ -25,6 +32,13 @@
       "type": "video",
       "src": "muesli-before-restaurant-v2.mp4",
       "label": "muesli"
+    },
+    {
+      "type": "image",
+      "src": "mah-hasipur-shelcha-2026-12-30-v1.jpg",
+      "label": "mah-hasipur-shelcha",
+      "seconds": 12,
+      "fit": "contain"
     },
     {
       "type": "video",
